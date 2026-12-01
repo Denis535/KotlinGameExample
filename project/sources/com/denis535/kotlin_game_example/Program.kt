@@ -3,7 +3,7 @@ package com.denis535.kotlin_game_example
 import com.denis535.game_engine_pro.*
 import com.denis535.game_engine_pro.display.*
 import com.denis535.game_engine_pro.input.*
-import com.denis535.game_engine_pro.storage.*
+import com.denis535.game_engine_pro.io.*
 import com.denis535.game_framework_pro.*
 import kotlin.experimental.*
 import kotlin.reflect.*
@@ -49,12 +49,12 @@ public class Program : AbstractProgram2<Theme, Screen, Router, Application> {
             this.OnStopCallback = {}
             this.Mouse?.OnMoveCallback = { event ->
             }
-            this.Mouse?.OnButtonActionCallback = { event ->
+            this.Mouse?.OnButtonCallback = { event ->
             }
-            this.Mouse?.OnWheelScrollCallback = { event ->
+            this.Mouse?.OnScrollCallback = { event ->
             }
-            this.Keyboard?.OnKeyActionCallback = { event ->
-                if (event.Key == KeyboardKey.Enter && this.Keyboard!!.IsKeyPressed(KeyboardKey.RightAlt)) {
+            this.Keyboard?.OnKeyCallback = { event ->
+                if (event.Key == Key.Enter && this.Keyboard!!.IsKeyPressed(Key.RightAlt)) {
                     this.Window.IsFullScreen = !this.Window.IsFullScreen
                 }
             }
@@ -72,7 +72,7 @@ public class Program : AbstractProgram2<Theme, Screen, Router, Application> {
         run {
             this.Engine.Window.Show()
             this.Engine.Window.Raise()
-            this.Engine.Run()
+            this.Engine.Run(true)
         }
     }
 
@@ -143,10 +143,8 @@ private class ClientEngine2 : ClientEngine {
 
     @OptIn(ExperimentalNativeApi::class)
     public constructor() : super(
-        manifest = Manifest("Kotlin Game Example", "com.denis535", "example", null, "Denis535"),
-        window = { Window("Kotlin Game Example", isResizable = true) },
-        video = null,
-        audio = null
+        Manifest("Kotlin Game Example", "com.denis535", "example", null, "Denis535"),
+        { Window("Kotlin Game Example", isResizable = true) }
     ) {
         println("SDL Version: " + SDL.Version)
         println("SDL Version (Compiled): " + SDL.VersionCompiled)
