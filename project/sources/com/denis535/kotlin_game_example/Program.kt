@@ -59,10 +59,12 @@ public class Program : AbstractProgram2<Theme, Screen, Router, Application> {
                 }
             }
             this.OnFixedUpdateCallback = {
-//                println("FixedFrame: " + FixedFrame.Number)
+                println(FixedFrame)
+                Utils.Delay(10U)
             }
             this.OnUpdateCallback = {
-//                println("Frame: " + Frame.Number)
+                println(Frame)
+                Utils.Delay(10U)
             }
         }
         this.Application = Application()
@@ -72,7 +74,7 @@ public class Program : AbstractProgram2<Theme, Screen, Router, Application> {
         run {
             this.Engine.Window.Show()
             this.Engine.Window.Raise()
-            this.Engine.Run(true)
+            this.Engine.Run()
         }
     }
 
@@ -148,6 +150,7 @@ private class ClientEngine2 : ClientEngine {
     ) {
         println("SDL Version: " + SDL.Version)
         println("SDL Version (Compiled): " + SDL.VersionCompiled)
+        this.IsRealTime = true
         this.Touchscreen = Touchscreen()
         this.Mouse = Mouse()
         this.Keyboard = Keyboard()
