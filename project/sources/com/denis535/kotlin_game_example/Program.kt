@@ -3,11 +3,11 @@ package com.denis535.kotlin_game_example
 import com.denis535.game_engine_pro.*
 import com.denis535.game_engine_pro.display.*
 import com.denis535.game_engine_pro.input.*
-import com.denis535.game_engine_pro.io.*
+import com.denis535.game_engine_pro.utils.*
 import com.denis535.game_framework_pro.*
+import sdl.*
 import kotlin.experimental.*
 import kotlin.reflect.*
-import sdl.*
 
 public fun Main(args: Array<String>) {
     Program().use {
@@ -55,15 +55,15 @@ public class Program : AbstractProgram2<Theme, Screen, Router, Application> {
             }
             this.Keyboard?.OnKeyCallback = { event ->
                 if (event.Key == Key.Enter && this.Keyboard!!.IsKeyPressed(Key.RightAlt)) {
-                    this.Window.IsFullScreen = !this.Window.IsFullScreen
+                    this.Window!!.IsFullScreen = !this.Window!!.IsFullScreen
                 }
             }
             this.OnFixedUpdateCallback = {
-                println(FixedFrame)
+                println(FixedTime)
                 Utils.Delay(10U)
             }
             this.OnUpdateCallback = {
-                println(Frame)
+                println(Time)
                 Utils.Delay(10U)
             }
         }
@@ -72,8 +72,7 @@ public class Program : AbstractProgram2<Theme, Screen, Router, Application> {
         this.Screen = Screen()
         this.Theme = Theme()
         run {
-            this.Engine.Window.Show()
-            this.Engine.Window.Raise()
+            this.Engine.Window!!.ShowAndRaise()
             this.Engine.Run()
         }
     }
@@ -144,13 +143,10 @@ public class Program : AbstractProgram2<Theme, Screen, Router, Application> {
 private class ClientEngine2 : ClientEngine {
 
     @OptIn(ExperimentalNativeApi::class)
-    public constructor() : super(
-        Manifest("Kotlin Game Example", "com.denis535", "example", null, "Denis535"),
-        { Window("Kotlin Game Example", isResizable = true) }
-    ) {
+    public constructor() : super(Manifest("Kotlin Game Example", "com.denis535", "example", null, "Denis535")) {
         println("SDL Version: " + SDL.Version)
         println("SDL Version (Compiled): " + SDL.VersionCompiled)
-        this.IsRealTime = true
+        this.Window = Window("Kotlin Game Example", isResizable = true)
         this.Touchscreen = Touchscreen()
         this.Mouse = Mouse()
         this.Keyboard = Keyboard()
