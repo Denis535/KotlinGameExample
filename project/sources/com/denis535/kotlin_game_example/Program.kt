@@ -104,11 +104,11 @@ public class Program : AbstractProgram2<Theme, Screen, Router, Application> {
             return this.Engine
         }
 
-        if (clazz == Window::class) {
-            return this.Engine.Window
-        }
         if (clazz == Cursor::class) {
             return this.Engine.Cursor
+        }
+        if (clazz == Window::class) {
+            return this.Engine.Window
         }
 
         if (clazz == Touchscreen::class) {
